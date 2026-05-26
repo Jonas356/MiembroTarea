@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4 text-dark">Editar Miembro</h3>
+                <form method="POST" action="{{ url_for('bp_miembro.edit', id=miembro.id) }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre:</label>
+                        <input type="text" name="nombre" class="form-value form-control" value="{{ miembro.nombre }}" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Email:</label>
+                        <input type="email" name="email" class="form-control" value="{{ miembro.email }}" required>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success w-100">Guardar Cambios</button>
+                        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-secondary w-100">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
